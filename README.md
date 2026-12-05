@@ -351,3 +351,40 @@ function unlock() {
 
 </body>
 </html>
+/* Cinematic Red Smoke */
+.smoke-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.smoke {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(180,0,20,0.22),
+        rgba(100,0,10,0.10),
+        transparent 70%
+    );
+    filter: blur(35px);
+    animation: smokeMove 12s infinite alternate ease-in-out;
+}
+
+@keyframes smokeMove {
+    0% {
+        transform: translate(-100px, 100px) scale(0.8);
+    }
+    100% {
+        transform: translate(100px, -150px) scale(1.8);
+    }
+}
+
+main, footer {
+    position: relative;
+    z-index: 2;
+}
