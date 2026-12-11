@@ -348,6 +348,183 @@ function unlock() {
 }
 
 </script>
+<!-- FIREBASE LOGIN SYSTEM -->
+<style>
+#loginScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #050505;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Georgia, serif;
+}
 
+.loginBox {
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+  padding: 30px 22px;
+  border: 1px solid #8b0000;
+  border-radius: 18px;
+  box-shadow: 0 0 25px #8b000055;
+}
+
+.loginBox h1 {
+  color: #ff3030;
+  margin-bottom: 25px;
+}
+
+.loginBox input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #171717;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.loginBox button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  background: #8b0000;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#loginMessage {
+  color: #ff7777;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+#logoutButton {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 99998;
+  background: #8b0000;
+  color: white;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 8px;
+}
+</style>
+
+<div id="loginScreen">
+  <div class="loginBox">
+    <h1>❤️ UNSPOKEN LOVE</h1>
+    <p>Some feelings need a secret key...</p>
+
+    <input id="userName" placeholder="Enter Your Name">
+
+    <input id="userPassword" type="password"
+      placeholder="Secret Password">
+
+    <input id="confirmPassword" type="password"
+      placeholder="Confirm Password">
+
+    <button onclick="createAccount()">Create Account</button>
+
+    <button onclick="loginAccount()">Login</button>
+
+    <p id="loginMessage"></p>
+  </div>
+</div>
+
+<button id="logoutButton" style="display:none"
+  onclick="logoutAccount()">Logout</button>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCJxAjLVRA7fBYFR5xBj6BOnqHcDwSRyws",
+  authDomain: "unspoken-love.firebaseapp.com",
+  projectId: "unspoken-love",
+  storageBucket: "unspoken-love.firebasestorage.app",
+  messagingSenderId: "177017459521",
+  appId: "1:177017459521:web:44c5554c9469aacd40c7c0",
+  measurementId: "G-X1N8W8DHCL"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+function getEmail(name) {
+  return name.trim().toLowerCase() + "@unspokenlove.com";
+}
+
+function showMessage(message) {
+  document.getElementById("loginMessage").textContent = message;
+}
+
+async function createAccount() {
+  const name = document.getElementById("userName").value.trim();
+  const password = document.getElementById("userPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (!/^[a-zA-Z0-9._-]{3,20}$/.test(name)) {
+    return showMessage("Name: 3-20 letters/numbers only.");
+  }
+
+  if (password.length < 6) {
+    return showMessage("Password must have at least 6 characters.");
+  }
+
+  if (password !== confirm) {
+    return showMessage("Passwords do not match!");
+  }
+
+  try {
+    const result = await auth.createUserWithEmailAndPassword(
+      getEmail(name), password
+    );
+
+    await result.user.updateProfile({displayName: name});
+
+    showMessage("Account created successfully ❤️");
+  } catch (error) {
+    showMessage(error.message);
+  }
+}
+
+async function loginAccount() {
+  const name = document.getElementById("userName").value.trim();
+  const password = document.getElementById("userPassword").value;
+
+  if (!/^[a-zA-Z0-9._-]{3,20}$/.test(name) || !password) {
+    return showMessage("Enter valid name and password.");
+  }
+
+  try {
+    await auth.signInWithEmailAndPassword(
+      getEmail(name), password
+    );
+  } catch (error) {
+    showMessage("Incorrect name or password ❤️");
+  }
+}
+
+async function logoutAccount() {
+  await auth.signOut();
+}
+
+auth.onAuthStateChanged(user => {
+  document.getElementById("loginScreen").style.display =
+    user ? "none" : "flex";
+
+  document.getElementById("logoutButton").style.display =
+    user ? "block" : "none";
+});
+</script>
 </body>
 </html>
