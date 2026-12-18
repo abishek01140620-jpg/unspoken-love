@@ -15,7 +15,7 @@
 
 body {
     background: #050505;
-    color: white;
+    color: #e8d5a3;
     font-family: Georgia, serif;
     overflow-x: hidden;
 }
@@ -25,30 +25,33 @@ header {
     top: 0;
     width: 100%;
     padding: 20px;
-    background: rgba(0,0,0,0.85);
+    background: rgba(0,0,0,0.92);
     text-align: center;
-    z-index: 10;
-    border-bottom: 1px solid #500000;
+    z-index: 100;
+    border-bottom: 1px solid #b89646;
+    backdrop-filter: blur(15px);
 }
 
 header h2 {
-    color: #ff1717;
-    letter-spacing: 5px;
+    color: #d4af37;
+    letter-spacing: 6px;
 }
 
 nav {
-    margin-top: 12px;
+    margin-top: 15px;
 }
 
 nav a {
-    color: white;
+    color: #ddd;
     text-decoration: none;
     margin: 10px;
     font-size: 13px;
+    transition: 0.4s;
 }
 
 nav a:hover {
-    color: red;
+    color: #ffd700;
+    text-shadow: 0 0 15px gold;
 }
 
 .hero {
@@ -58,22 +61,26 @@ nav a:hover {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 100px 20px;
+    padding: 120px 20px;
     background:
-    radial-gradient(circle, #350000 0%, #100000 35%, #000 75%);
+    radial-gradient(circle, #30230d 0%, #100d06 35%, #000 80%);
 }
 
 .hero h1 {
-    font-size: clamp(38px, 9vw, 85px);
-    color: #ff1515;
-    text-shadow: 0 0 25px red;
+    font-size: clamp(35px, 9vw, 85px);
+    color: #e5c568;
     letter-spacing: 8px;
-    animation: glow 2s infinite alternate;
+    text-shadow: 0 0 25px #b89646;
+    animation: goldGlow 3s infinite alternate;
 }
 
-@keyframes glow {
-    from { text-shadow: 0 0 10px red; }
-    to { text-shadow: 0 0 35px red, 0 0 60px darkred; }
+@keyframes goldGlow {
+    from {
+        text-shadow: 0 0 10px #b89646;
+    }
+    to {
+        text-shadow: 0 0 35px gold;
+    }
 }
 
 .hero p {
@@ -84,52 +91,61 @@ nav a:hover {
 }
 
 button {
-    background: #a00000;
-    color: white;
-    border: 1px solid red;
-    padding: 12px 25px;
+    background: linear-gradient(135deg, #d4af37, #80621b);
+    color: black;
+    border: 1px solid #f5d77a;
+    padding: 13px 28px;
     margin: 20px 5px;
     cursor: pointer;
-    border-radius: 25px;
+    border-radius: 30px;
+    transition: 0.4s;
 }
 
 button:hover {
-    background: red;
-    box-shadow: 0 0 20px red;
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #d4af37;
 }
 
 section {
-    padding: 100px 20px;
+    padding: 110px 20px;
     text-align: center;
     min-height: 60vh;
 }
 
-h2 {
-    color: #ff2424;
+section h2 {
+    color: #d4af37;
     font-size: 32px;
     margin-bottom: 35px;
+    text-shadow: 0 0 15px #80621b;
 }
 
 .quote {
     max-width: 650px;
-    margin: 20px auto;
-    padding: 25px;
-    background: #120707;
-    border: 1px solid #500000;
-    border-radius: 12px;
-    color: #ddd;
+    margin: 25px auto;
+    padding: 30px;
+    background: linear-gradient(145deg, #17130a, #080808);
+    border: 1px solid #80621b;
+    border-radius: 15px;
+    color: #e8d5a3;
     font-size: 19px;
-    line-height: 1.7;
+    line-height: 1.8;
+    transition: 0.5s;
+}
+
+.quote:hover {
+    transform: translateY(-8px);
+    border-color: gold;
+    box-shadow: 0 0 25px #80621b;
 }
 
 .heart {
     font-size: 75px;
-    animation: heartbeat 1.2s infinite;
+    animation: heartbeat 2s infinite;
 }
 
 @keyframes heartbeat {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
+    50% { transform: scale(1.12); }
 }
 
 .petals {
@@ -137,9 +153,9 @@ h2 {
     top: -30px;
     z-index: 20;
     pointer-events: none;
-    color: #ff1717;
+    color: #d4af37;
     animation: fall linear forwards;
-    text-shadow: 0 0 8px red;
+    text-shadow: 0 0 10px gold;
 }
 
 @keyframes fall {
@@ -152,41 +168,48 @@ h2 {
 .letter-box {
     max-width: 450px;
     margin: auto;
-    padding: 30px;
-    background: #170707;
-    border: 1px solid red;
-    border-radius: 15px;
+    padding: 35px;
+    background: rgba(25,20,10,0.8);
+    border: 1px solid #d4af37;
+    border-radius: 18px;
+    box-shadow: 0 0 30px rgba(212,175,55,0.12);
 }
 
 input {
     width: 100%;
-    padding: 13px;
-    background: black;
-    color: white;
-    border: 1px solid red;
+    padding: 14px;
+    background: #080808;
+    color: gold;
+    border: 1px solid #80621b;
     border-radius: 8px;
     margin: 10px 0;
 }
 
+input:focus {
+    outline: none;
+    border-color: gold;
+    box-shadow: 0 0 12px #80621b;
+}
+
 #secret {
     display: none;
-    color: #ff7777;
+    color: #e8d5a3;
     margin-top: 20px;
     line-height: 1.8;
 }
 
 footer {
-    padding: 30px;
+    padding: 35px;
     text-align: center;
-    color: #777;
-    border-top: 1px solid #500000;
+    color: #a89565;
+    border-top: 1px solid #80621b;
 }
 
 #music {
     position: fixed;
     bottom: 20px;
     right: 15px;
-    z-index: 30;
+    z-index: 100;
 }
 
 @media(max-width:600px) {
@@ -194,10 +217,17 @@ footer {
         margin: 5px;
         font-size: 11px;
     }
+
     .hero p {
         font-size: 15px;
     }
+
+    .quote {
+        font-size: 16px;
+    }
 }
+
+
 </style>
 </head>
 
