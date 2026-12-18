@@ -330,22 +330,7 @@ footer {
 
 <script>
 
-// Rose Petals Animation
-function createPetal() {
-    const petal = document.createElement("div");
-    petal.className = "petals";
-    petal.innerHTML = "🥰";
 
-    petal.style.left = Math.random() * 100 + "vw";
-    petal.style.fontSize = (12 + Math.random() * 20) + "px";
-    petal.style.animationDuration = (5 + Math.random() * 7) + "s";
-
-    document.body.appendChild(petal);
-
-    setTimeout(() => petal.remove(), 12000);
-}
-
-setInterval(createPetal, 600);
 
 // Music Control
 const music = document.getElementById("bgMusic");
