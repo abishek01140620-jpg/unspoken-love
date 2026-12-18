@@ -226,7 +226,13 @@ footer {
         font-size: 16px;
     }
 }
-
+.hero-logo {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 25px;
+    border-radius: 50%;
+    }
 
 </style>
 </head>
@@ -245,7 +251,7 @@ footer {
 </header>
 
 <div class="hero" id="home">
-    <div class="heart">💔</div>
+    <img src="logo.jpg" class="hero-logo" alt="Unspoken Love">
     <h1>UNSPOKEN LOVE</h1>
     <p>Some feelings are too deep for words.</p>
     <button onclick="document.getElementById('quotes').scrollIntoView()">
